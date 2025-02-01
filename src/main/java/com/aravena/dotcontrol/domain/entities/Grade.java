@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "grades")
 public class Grade {
@@ -15,4 +18,12 @@ public class Grade {
     @Size(max = 2)
     @Column(unique = true)
     private String grade;
+
+    @OneToMany(mappedBy = "grade", fetch = FetchType.LAZY)
+    private List<Position> positions = new ArrayList<>();
+
+    public Grade() {
+    }
+
+
 }

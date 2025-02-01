@@ -1,7 +1,8 @@
 package com.aravena.dotcontrol.domain.entities;
 
+import com.aravena.dotcontrol.util.enums.LegalQuality;
+import com.aravena.dotcontrol.util.enums.PerformanceQuality;
 import com.aravena.dotcontrol.util.enums.Tier;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,11 +15,24 @@ public class Position {
 
     @ManyToOne
     @JoinColumn(name = "job_title_id")
-    @JsonIgnore
     private JobTitle jobTitle;
 
     @Enumerated(EnumType.STRING)
     private Tier tier;
+
+    @ManyToOne
+    @JoinColumn(name = "grade_id")
+    private Grade grade;
+
+    @Enumerated(EnumType.STRING)
+    private LegalQuality legalQuality;
+
+    @Enumerated(EnumType.STRING)
+    private PerformanceQuality performanceQuality;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
 
 
 
