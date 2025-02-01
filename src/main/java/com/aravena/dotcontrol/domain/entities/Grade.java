@@ -25,5 +25,32 @@ public class Grade {
     public Grade() {
     }
 
+    public Grade(String grade) {
+        this.grade = grade;
+    }
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getGrade() {
+        return grade;
+    }
+
+    public void setGrade(String grade) {
+        this.grade = grade;
+    }
+
+    public List<Position> getPositions() {
+        return positions;
+    }
+
+    public void setPositions(List<Position> positions) {
+        this.positions = positions;
+    }
+
+    public void addPosition(Position position) {
+        positions.add(position);
+        position.setGrade(this);
+    }
 }

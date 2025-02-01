@@ -34,7 +34,22 @@ public class Position {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    public Position() {
+    }
 
+    public Position(JobTitle jobTitle, Tier tier, Grade grade, LegalQuality legalQuality,
+                    PerformanceQuality performanceQuality, Department department) {
+        this.jobTitle = jobTitle;
+        this.tier = tier;
+        this.grade = grade;
+        this.legalQuality = legalQuality;
+        this.performanceQuality = performanceQuality;
+        this.department = department;
+    }
+
+    public Long getId() {
+        return id;
+    }
 
     public JobTitle getJobTitle() {
         return jobTitle;
@@ -44,5 +59,43 @@ public class Position {
         this.jobTitle = jobTitle;
     }
 
+    public Tier getTier() {
+        return tier;
+    }
 
+    public void setTier(Tier tier) {
+        this.tier = tier;
+    }
+
+    public Grade getGrade() {
+        return grade;
+    }
+
+    public void setGrade(Grade grade) {
+        this.grade = grade;
+    }
+
+    public LegalQuality getLegalQuality() {
+        return legalQuality;
+    }
+
+    public void setLegalQuality(LegalQuality legalQuality) {
+        this.legalQuality = legalQuality;
+    }
+
+    public PerformanceQuality getPerformanceQuality() {
+        return performanceQuality;
+    }
+
+    public void setPerformanceQuality(PerformanceQuality performanceQuality) {
+        this.performanceQuality = performanceQuality;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
 }
