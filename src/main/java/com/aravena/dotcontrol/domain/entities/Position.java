@@ -5,6 +5,9 @@ import com.aravena.dotcontrol.util.enums.PerformanceQuality;
 import com.aravena.dotcontrol.util.enums.Tier;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "positions")
@@ -33,6 +36,9 @@ public class Position {
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;
+
+    @OneToMany(mappedBy = "currentPosition")
+    private List<Employee> employees = new ArrayList<>();
 
     public Position() {
     }
@@ -97,5 +103,18 @@ public class Position {
 
     public void setDepartment(Department department) {
         this.department = department;
+    }
+
+    public List<Employee> getEmployees() {
+        return employees;
+    }
+
+    public void setEmployees(List<Employee> employees) {
+        this.employees = employees;
+    }
+
+    public void addEmployee(Employee employee) {
+        employees.add(employee);
+        employee.setCurrentPosition(this);
     }
 }
