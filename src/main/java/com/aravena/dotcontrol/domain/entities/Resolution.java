@@ -4,8 +4,10 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDate;
+
 @Entity
-@Table(name = "resolutions")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Resolution {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,19 +17,21 @@ public class Resolution {
     @Size(max = 4)
     private Integer number;
 
-    @ManyToOne
-    @JoinColumn(name = "type_resolution_id")
-    private TypeResolution typeResolution;
+    private LocalDate dateResolution;
 
     @ManyToOne
     @JoinColumn(name = "topic_resolution_id")
     private TopicResolution topicResolution;
+
+    private Boolean isEeffective;
 
     public Resolution() {
     }
 
     public Resolution(Integer number) {
         this.number = number;
+
+        this.isEeffective = true;
     }
 
     public Long getId() {
@@ -42,14 +46,6 @@ public class Resolution {
         this.number = number;
     }
 
-    public TypeResolution getTypeResolution() {
-        return typeResolution;
-    }
-
-    public void setTypeResolution(TypeResolution typeResolution) {
-        this.typeResolution = typeResolution;
-    }
-
     public TopicResolution getTopicResolution() {
         return topicResolution;
     }
@@ -58,5 +54,11 @@ public class Resolution {
         this.topicResolution = topicResolution;
     }
 
+    public Boolean getEeffective() {
+        return isEeffective;
+    }
 
+    public void setEeffective(Boolean eeffective) {
+        isEeffective = eeffective;
+    }
 }

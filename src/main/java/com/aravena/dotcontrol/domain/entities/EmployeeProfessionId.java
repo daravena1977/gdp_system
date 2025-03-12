@@ -12,7 +12,7 @@ public class EmployeeProfessionId {
     public EmployeeProfessionId() {
     }
 
-    public EmployeeProfessionId(Long employeeId, Long professionId) {
+    public EmployeeProfessionId(Long employeeId, Long professionId){
         this.employeeId = employeeId;
         this.professionId = professionId;
     }

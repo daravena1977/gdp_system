@@ -18,6 +18,8 @@ public class Employee extends Person{
     private LocalDate timeInAdministration;
     private LocalDate contractEndDate;
 
+    private Boolean assignmentProfessional;
+
     @OneToMany(mappedBy = "employee")
     private Set<EmployeeProfession> employeeProfessions = new HashSet<>();
 

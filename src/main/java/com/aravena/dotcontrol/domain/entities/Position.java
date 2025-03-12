@@ -53,6 +53,14 @@ public class Position {
         this.department = department;
     }
 
+    public Position(JobTitle jobTitle, Grade grade, LegalQuality legalQuality, PerformanceQuality performanceQuality, Department department) {
+        this.jobTitle = jobTitle;
+        this.grade = grade;
+        this.legalQuality = legalQuality;
+        this.performanceQuality = performanceQuality;
+        this.department = department;
+    }
+
     public Long getId() {
         return id;
     }
